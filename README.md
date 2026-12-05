@@ -40,12 +40,12 @@ Kiểm tra: mở `https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/r
 ### 2. Deploy máy chủ ghép ảnh lên Vercel
 
 1. Đăng nhập vercel.com bằng GitHub → **Add New → Project** → chọn repo `CarrotLocket` → **Import**.
-2. **Project Name**: `carrotcoder-photobooth`.
+2. **Project Name**: `carrotlocket-compose-server`.
 3. **Root Directory**: bấm **Edit**, chọn `compose-server`.
 4. **Framework Preset**: `Other`. Không cần lệnh build, không cần biến môi trường.
 5. Bấm **Deploy**.
 
-Kiểm tra: mở `https://carrotcoder-photobooth.vercel.app/api/compose`. Thấy `error: missing k` là máy chủ đang chạy.
+Kiểm tra: mở `https://carrotlocket-compose-server.vercel.app/api/compose`. Thấy `error: missing k` là máy chủ đang chạy.
 
 Nếu Vercel cấp tên miền khác (vì tên đã có người dùng), sửa dòng URL Rewrite có `pb_` trong `Locket-CarrotCoder.sgmodule` cho khớp, rồi đẩy lại lên GitHub.
 
@@ -96,6 +96,6 @@ Máy chủ ghép ảnh tự dò các ô trong suốt, nên không phải khai b�
 |---|---|
 | Không thấy Gold | MITM đã bật và chứng chỉ đã được tin cậy chưa; `api.revenuecat.com` có trong MITM hostname không; thử Khôi phục giao dịch mua |
 | Không thấy khung riêng | Mở link ảnh khung trên raw.githubusercontent.com xem có tải được không; xoá và cài lại Locket |
-| Chụp xong báo lỗi hoặc ảnh không ghép | Mở `https://carrotcoder-photobooth.vercel.app/api/compose` xem máy chủ còn chạy không; xem log trong Vercel → project → **Logs** |
+| Chụp xong báo lỗi hoặc ảnh không ghép | Mở `https://carrotlocket-compose-server.vercel.app/api/compose` xem máy chủ còn chạy không; xem log trong Vercel → project → **Logs** |
 | Log Vercel báo `bad host` | Ảnh Locket nằm ở máy chủ khác Firebase Storage: thêm máy chủ đó vào biến `ALLOWED_PHOTO_HOSTS` trên Vercel |
 | Log Vercel báo `bad frame` | Sai ID khung, hoặc chưa đẩy `photobooth/<id>.png` lên GitHub |

@@ -28,7 +28,7 @@ Vì máy chủ tự dò ô, bạn chỉ cần thả ảnh khung mới vào `phot
 1. Đẩy repo `CarrotLocket` lên GitHub.
 2. Vào vercel.com → **Add New → Project** → chọn repo `CarrotLocket`.
 3. Ở **Root Directory** chọn `compose-server`. Framework Preset: **Other**. Bấm **Deploy**.
-4. Đặt tên project là `carrotcoder-photobooth` để có tên miền `carrotcoder-photobooth.vercel.app`.
+4. Đặt tên project là `carrotlocket-compose-server` để có tên miền `carrotlocket-compose-server.vercel.app`.
    Nếu tên miền của bạn khác, sửa dòng URL Rewrite `pb_` trong `Locket-CarrotCoder.sgmodule` cho khớp.
 
 ## Biến môi trường (không bắt buộc)

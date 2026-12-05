@@ -41,7 +41,7 @@ http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/photobooth/$1 302
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/((?:cmt_|pb_khung[134]_|trend_)[^?]*)(?:\?.*)?$ https://raw.githubusercontent.com/camt39/LocketGold/main/images/$1 302
-^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ 'https://carrotcoder-photobooth.vercel.app/api/compose?k=$1' 302
+^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ 'https://carrotlocket-compose-server.vercel.app/api/compose?k=$1' 302
 ^https:\/\/api\.locketcamera\.com\/media\/ai_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket-ai-filter.vercel.app/api/locket?k=$1 302
 ^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
 ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
