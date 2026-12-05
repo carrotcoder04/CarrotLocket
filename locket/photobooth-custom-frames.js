@@ -3,6 +3,11 @@ var KEY = "pb_own_last";
 var MULTI = {
   my_pink_4cell: 4,
   my_hello_kitty_4cell: 4,
+  my_noel_4cell: 4,
+  my_new_year_2027: 3,
+  my_tet_dinh_mui_4cell: 4,
+  my_y2k_4cell: 4,
+  my_film_strip_3cell: 3,
   pb_khung3_christmas1: 3,
   pb_khung3_christmas2: 3,
   pb_khung3_christmas3: 3,

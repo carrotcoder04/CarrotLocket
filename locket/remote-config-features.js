@@ -848,6 +848,16 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { id: "my_pink_4cell", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
             { id: "my_hello_kitty_4cell", vi: "Hello Kitty 4 Ô", en: "Hello Kitty 4-Cell", c1: "#FF70A6", c2: "#FFD6E8" },
             { id: "my_pink_polaroid", vi: "Khung Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" },
+            { id: "my_noel_4cell", vi: "Giáng Sinh 4 Ô", en: "Christmas 4-Cell", c1: "#C62828", c2: "#2E7D32" },
+            { id: "my_noel_polaroid", vi: "Polaroid Giáng Sinh", en: "Christmas Polaroid", c1: "#1B5E20", c2: "#C62828" },
+            { id: "my_new_year_2027", vi: "Năm Mới 2027", en: "Happy New Year 2027", c1: "#D4AF37", c2: "#1B1450" },
+            { id: "my_tet_dinh_mui_4cell", vi: "Tết Đinh Mùi 4 Ô", en: "Lunar New Year 2027 4-Cell", c1: "#C8102E", c2: "#FFD23F" },
+            { id: "my_li_xi_1cell", vi: "Bao Lì Xì", en: "Lucky Red Envelope", c1: "#C8102E", c2: "#F6C343" },
+            { id: "my_valentine_heart", vi: "Valentine Trái Tim", en: "Valentine Heart", c1: "#FF4D7E", c2: "#FFC2D4" },
+            { id: "my_y2k_4cell", vi: "Y2K Photo.exe", en: "Y2K Window", c1: "#7B5CFF", c2: "#45B6FF" },
+            { id: "my_film_strip_3cell", vi: "Dải Film Kỷ Niệm", en: "Film Strip", c1: "#2B2B2B", c2: "#F28C28" },
+            { id: "my_ban_tin_nong", vi: "Bản Tin Nóng", en: "Breaking News", c1: "#D50000", c2: "#0D1B3D" },
+            { id: "my_hoa_don_1cell", vi: "Hoá Đơn Ngày Vui", en: "Happy Receipt", c1: "#FF8A65", c2: "#FFE0D1" },
             { id: "cmt_anhdim", vi: "Bình luận Ảnh Dìm", en: "Anh Dim Comment", c1: "#E84C64", c2: "#FF8798" },
             { id: "cmt_binh_luan_minh_tue", vi: "Bình luận Minh Tuệ", en: "Minh Tue Comment", c1: "#5B7FA3", c2: "#A7C7E8" },
             { id: "cmt_chi_can_mot_vet_xuoc", vi: "Chỉ Cần Một Vết Xước", en: "Just One Scratch", c1: "#111827", c2: "#4B5563" },
@@ -994,6 +1004,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         });
         var groups = [], groupedFilterIds = Object.create(null);
         var groupTemplates = [
+            {"id":"group_carrot_holiday","title":{"en":"Holidays 2027 🎄","vi":"Lễ Hội 2027 🎄"},"filter_ids":["my_noel_4cell","my_noel_polaroid","my_new_year_2027","my_tet_dinh_mui_4cell","my_li_xi_1cell","my_valentine_heart"]},
+            {"id":"group_carrot_trend","title":{"en":"Carrot Trends ✨","vi":"Trend Của Carrot ✨"},"filter_ids":["my_ban_tin_nong","my_hoa_don_1cell","my_y2k_4cell","my_film_strip_3cell","my_pink_4cell","my_hello_kitty_4cell","my_pink_polaroid"]},
             {"id":"group_photobooth","title":{"en":"PhotoBooth 4 \u1ea3nh \ud83d\udcf8","vi":"PhotoBooth 4 \u1ea3nh \ud83d\udcf8"},"filter_ids":["pb_khung4_merry_christmas","pb_khung4_christmas_palette","pb_khung4_happy_birthday","pb_khung4_shin1","pb_khung4_shin2","pb_khung4_shin3","pb_khung4_smile","pb_khung4_scrapbook_do","pb_khung4_inspire_arena","pb_khung4_my_vault","pb_khung4_cham_bi","pb_khung4_cham_bi_den","pb_khung4_likeble","pb_khung4_razzle","pb_khung4_your_title","pb_khung4_soulmate_film","pb_khung4_mimi","pb_khung4_fairy_film","pb_khung4_foto_lush","pb_khung4_photoism","pb_khung4_twinkle_booth","pb_khung4_equinox","pb_khung4_i_love_you","pb_khung4_film","pb_khung4_dream_cream","pb_khung4_berry_days","pb_khung4_scrapbook","pb_khung4_so_cool","pb_khung4_happy_snap","pb_khung4_sky_diary","pb_khung4_4cut","pb_khung4_holo_4cut","pb_khung4_scrapbook_ripped_4cut","pb_khung4_ripped_paper_4cut","pb_khung4_denim_ripped_2x2","pb_khung4_dem_day_sao","pb_khung4_stardust","pb_khung4_kodak400","pb_khung4_bloom_diary","pb_khung4_besties","pb_khung4_snoopy_instagram","pb_khung4_ngay_moi","pb_khung4_ios_home","pb_khung4_locket_reactions","pb_khung4_jack97"]},
             {"id":"group_photobooth_2","title":{"en":"Hai \u0110\u1ee9a M\u1ed9t Khung \ud83d\udc9e","vi":"Hai \u0110\u1ee9a M\u1ed9t Khung \ud83d\udc9e"},"filter_ids":["pb_khung2_Polaroid_vintage","pb_khung2_merry_christmas","pb_khung2_soulmate","pb_khung2_love_postcard","pb_khung2_camera_pic","pb_khung2_anhdep","pb_khung2_di_choi_thoi","pb_khung2_thelove","pb_khung2_outfit","pb_khung2_thu_tinh","pb_khung2_tin_nong","pb_khung2_thang_ngay_ben_nhau","pb_khung2_may_anh","pb_khung2_ki_niem","pb_khung2_khi_tinh_iu_den","pb_khung2_khi_e_vang","pb_khung2_dieu_em_uoc_ao","pb_khung2_shin_chan","pb_khung2_cafeday","pb_khung2_dual_camera","pb_khung2_anhco","pb_khung2_len_do"]},
             {"id":"group_trend_comment_tiktok","title":{"en":"C\u01b0 D\u00e2n M\u1ea1ng N\u00f3i G\u00ec \ud83d\udcac","vi":"C\u01b0 D\u00e2n M\u1ea1ng N\u00f3i G\u00ec \ud83d\udcac"},"filter_ids":["cmt_siuu","cmt_phai_luon_tu_te","cmt_chi_can_mot_vet_xuoc","cmt_sontung","cmt_locket","cmt_binh_luan_minh_tue","cmt_xinh","cmt_posst","cmt_flash","cmt_duanma","cmt_dichup","cmt_chuano","cmt_anhdim","cmt_lien_quan_love_lop"]},
