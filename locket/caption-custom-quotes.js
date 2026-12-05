@@ -4,7 +4,7 @@
 // Chip trích dẫn: ["câu", "tác giả"]
 var QUOTES = [
   ["Tôi ổn, chỉ là hơi mệt thôi 🙂", "CarrotCoder"],
-  ["Chúng mày điếc ko sợ súng à", "Sếp Thu - A1-K17 Trường THPT Hùng Vương"],
+  ["Cứ vui đi, mọi chuyện để mai tính", "CarrotCoder"],
   ["Mọi chuyện rồi sẽ ổn thôi 🌙", "CarrotCoder"],
   ["Cứ sống chậm lại một chút 🌿", "CarrotCoder"],
   ["Nhớ ai đó nhiều lắm 💭", "CarrotCoder"],
