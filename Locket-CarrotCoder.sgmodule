@@ -1,0 +1,55 @@
+#!name=Locket Gold + YouTube + Spotify - CarrotCoder
+#!desc=Mở khoá Locket Gold, chặn quảng cáo YouTube và Spotify - by CarrotCoder
+#!author=CarrotCoder
+
+[Rule]
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[Script]
+Locket Gold - Subscription = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/subscription-unlock.js, requires-body=true, max-size=-1, timeout=60
+Locket Gold - Request Headers = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/subscription-spoof-ip.js, timeout=60
+Locket - Remote Config = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/remote-config-features.js?v=20261205_pb3_payload_fix, requires-body=true, max-size=-1, timeout=60
+Locket - Region US = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/remote-config-region-us.js, timeout=10
+Locket - Photobooth Request = type=http-request, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/photobooth-custom-frames.js?v=20261205_pb3_payload_fix, timeout=60
+Locket - Photobooth Response = type=http-response, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/photobooth-custom-frames.js?v=20261205_pb3_payload_fix, timeout=60
+Locket - Caption Request = type=http-request, pattern=^https:\/\/api\.locketcamera\.com\/generateCaption, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/caption-custom-quotes.js
+Locket - Caption Response = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/generateCaption, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/caption-custom-quotes.js
+Locket - AI Filter Debug Request = type=http-request, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/ai-filter-debug.js, timeout=30, enable=false
+Locket - AI Filter Debug Response = type=http-response, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/locket/ai-filter-debug.js, timeout=30, enable=false
+
+Sub-Store - Core = type=http-request, pattern=^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))), script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js, requires-body=true, timeout=120
+Sub-Store - Simple = type=http-request, pattern=^https?:\/\/sub\.store, script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js, requires-body=true
+Sub-Store - Daily Sync = type=cron, cronexp="0 0 * * *", wake-system=1, timeout=120, script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js
+
+YouTube - Request = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence|get_watch), requires-body=1, max-size=-1, binary-body-mode=1, engine=jsc, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/youtube/youtube-adblock.js
+YouTube - Response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch))(\?(.*))?$, requires-body=1, max-size=-1, binary-body-mode=1, engine=jsc, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/youtube/youtube-adblock.js, argument="{\"lyricLang\":\"vi\",\"captionLang\":\"vi\",\"blockUpload\":true,\"blockImmersive\":true,\"debug\":false}"
+
+Spotify - Block Tracking = type=http-request, pattern=^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/block-telemetry.js, timeout=10
+Spotify - Search Ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/remove-search-ads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify - Home Ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/remove-home-ads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify - Scroll Ads = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/remove-scroll-ads.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify - Premium Bootstrap = type=http-response, pattern=^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/premium-protobuf.js, requires-body=true, binary-body-mode=true, timeout=10
+Spotify - Premium Config (9.1.98+) = type=http-response, pattern=^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/spotify/premium-protobuf.js, requires-body=true, binary-body-mode=true, timeout=10
+
+[Header Rewrite]
+http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize header-del 'if-none-match'
+http-request ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del 'if-none-match'
+
+[URL Rewrite]
+^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/photobooth/$1 302
+^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/((?:cmt_|pb_khung[134]_|trend_)[^?]*)(?:\?.*)?$ https://raw.githubusercontent.com/camt39/LocketGold/main/images/$1 302
+^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ 'https://carrotcoder-photobooth.vercel.app/api/compose?k=$1' 302
+^https:\/\/api\.locketcamera\.com\/media\/ai_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket-ai-filter.vercel.app/api/locket?k=$1 302
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon - reject-dict
+^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) - reject
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) _ reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext _ reject-200
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebasestorage.googleapis.com, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com, -redirector*.googlevideo.com, buy.itunes.apple.com, spclient.wg.spotify.com, *.spclient.spotify.com
