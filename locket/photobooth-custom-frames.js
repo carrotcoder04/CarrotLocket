@@ -73,17 +73,18 @@ if (typeof $response === "undefined") {
   try { p = saved ? JSON.parse(saved) : null; } catch (e) { p = null; }
   if (!p || Date.now() - p.t > 120000) {
     $done({});
-  } else if (!Array.isArray(p.u) || p.u.length < (MULTI[p.f] || 1)) {
-    // Keep the app's intermediate response until every photo for this frame arrives.
+  } else if (!Array.isArray(p.u) || !p.u.length) {
     $done({});
   } else {
+    // Khung nhiều ô: lần chụp nào cũng trả ảnh. Chưa đủ ảnh thì máy chủ lặp lại các ảnh đã chụp;
+    // chụp tiếp (trong 2 phút) để lấp dần từng ô.
     try { $persistentStore.write("", KEY); } catch (e) {}
     var k = b64url(JSON.stringify({ u: p.u, f: p.f }));
     var name = "pb_" + String(Math.floor(Date.now() / 1000)) + "_" + hex(16) + ".jpg";
     var url = "https://api.locketcamera.com/media/" + name + "?k=" + k;
     var o = { outputUrl: url, output_url: url, url: url };
     var res = { result: { status: 200, data: o, outputUrl: url, output_url: url, url: url } };
-    try { $notification.post("Photobooth & Frame (beta)", p.f, url); } catch (e) {}
+    try { var need = MULTI[p.f] || 1; $notification.post("Photobooth & Frame (beta)", p.f + (need > 1 ? " · " + p.u.length + "/" + need + " ảnh" : ""), need > 1 && p.u.length < need ? "Chụp tiếp để lấp ô còn lại" : "Đã ghép xong"); } catch (e) {}
     $done({ body: JSON.stringify(res) });
   }
 }
