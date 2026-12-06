@@ -46,14 +46,14 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             tag_gradient: true,
             tag_style: "gold_gradient",
             title: "Thông Báo !",
-            image_url: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/banner.jpg",
-            image_link: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/banner.jpg",
+            image_url: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/carrot-banner.jpg",
+            image_link: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/carrot-banner.jpg",
             feature_set: [{
                 title: "CarrotCoder 💛",
                 body: "Đã kích hoạt thành công Locket Gold VIP 💛"
             }],
             primary_button_title: "Xong",
-            campaign: "locket_gold_activation_success_20261205",
+            campaign: "carrotcoder_gold_activation_20261206",
             start_at: "2020-01-01T00:00:00",
             end_at: "2099-12-31T23:59:59",
             use_local_time_zone: true
