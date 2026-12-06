@@ -43,6 +43,12 @@ function b64url(raw) {
   }
   return out;
 }
+// Số ảnh cần chụp: lấy từ MULTI nếu có, không thì đoán từ tên khung (pb_khung4_* = 4 ảnh...).
+function needOf(id) {
+  if (MULTI[id]) return MULTI[id];
+  var m = /^pb_khung([234])_/.exec(String(id || ""));
+  return m ? Number(m[1]) : 1;
+}
 function hex(n) { var s = ""; while (s.length < n) s += Math.floor(Math.random() * 16).toString(16); return s; }
 
 if (typeof $response === "undefined") {
@@ -54,7 +60,7 @@ if (typeof $response === "undefined") {
   var val = "";
   if (/^(?:my_|cmt_|pb_khung[134]_|trend_)[A-Za-z0-9_]+$/.test(id) && d.image_url) {
     var list = [d.image_url];
-    var n = MULTI[id] || 0;
+    var n = needOf(id);
     if (n > 1) {
       var prev = null;
       try { prev = JSON.parse($persistentStore.read("pb_multi_" + id) || "null"); } catch (e) { prev = null; }
@@ -75,10 +81,10 @@ if (typeof $response === "undefined") {
     $done({});
   } else if (!Array.isArray(p.u) || !p.u.length) {
     $done({});
-  } else if (p.u.length < (MULTI[p.f] || 1)) {
+  } else if (p.u.length < needOf(p.f)) {
     // Khung nhiều ô: Locket kết thúc lượt chụp ngay khi nhận kết quả thành công, nên các lần chụp đầu
     // phải giữ phản hồi lỗi ("Không thể áp dụng bộ lọc") để còn chụp tiếp. Đủ ảnh mới trả ảnh ghép.
-    var needM = MULTI[p.f];
+    var needM = needOf(p.f);
     try { $notification.post("📸 Đã chụp " + p.u.length + "/" + needM + " ảnh", p.f, "Bỏ qua thông báo lỗi của Locket, chụp tiếp trong 2 phút (còn " + (needM - p.u.length) + " ảnh)"); } catch (e) {}
     $done({});
   } else {
@@ -88,7 +94,7 @@ if (typeof $response === "undefined") {
     var url = "https://api.locketcamera.com/media/" + name + "?k=" + k;
     var o = { outputUrl: url, output_url: url, url: url };
     var res = { result: { status: 200, data: o, outputUrl: url, output_url: url, url: url } };
-    try { var need = MULTI[p.f] || 1; $notification.post("✅ Đã ghép xong", p.f + (need > 1 ? " · " + need + " ảnh" : ""), "Ảnh đang được tải về Locket"); } catch (e) {}
+    try { var need = needOf(p.f); $notification.post("✅ Đã ghép xong", p.f + (need > 1 ? " · " + need + " ảnh" : ""), "Ảnh đang được tải về Locket"); } catch (e) {}
     $done({ body: JSON.stringify(res) });
   }
 }
