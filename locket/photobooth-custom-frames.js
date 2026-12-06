@@ -1,5 +1,7 @@
 // Khung photobooth riêng: nhận request (my_*) -> ghi nhớ; khi máy chủ báo lỗi -> đổi thành kết quả thành công.
 var KEY = "pb_own_last";
+// Máy chủ ghép ảnh (dùng để tạo ảnh xem trước trong thông báo khi đang chụp dở)
+var COMPOSE = "https://carrotlocket-compose-server.vercel.app/api/compose";
 var MULTI = {
   my_pink_4cell: 4,
   my_hello_kitty_4cell: 4,
@@ -44,6 +46,13 @@ function b64url(raw) {
   return out;
 }
 // Số ảnh cần chụp: lấy từ MULTI nếu có, không thì đoán từ tên khung (pb_khung4_* = 4 ảnh...).
+// Phản hồi "thành công" giả cho Locket, trỏ tới link sẽ được chuyển hướng sang máy chủ ghép ảnh.
+function okResponse(k) {
+  var name = "pb_" + String(Math.floor(Date.now() / 1000)) + "_" + hex(16) + ".jpg";
+  var url = "https://api.locketcamera.com/media/" + name + "?k=" + k;
+  var o = { outputUrl: url, output_url: url, url: url };
+  return { result: { status: 200, data: o, outputUrl: url, output_url: url, url: url } };
+}
 function needOf(id) {
   if (MULTI[id]) return MULTI[id];
   var m = /^pb_khung([234])_/.exec(String(id || ""));
@@ -82,19 +91,27 @@ if (typeof $response === "undefined") {
   } else if (!Array.isArray(p.u) || !p.u.length) {
     $done({});
   } else if (p.u.length < needOf(p.f)) {
-    // Khung nhiều ô: Locket kết thúc lượt chụp ngay khi nhận kết quả thành công, nên các lần chụp đầu
-    // phải giữ phản hồi lỗi ("Không thể áp dụng bộ lọc") để còn chụp tiếp. Đủ ảnh mới trả ảnh ghép.
+    // Khung nhiều ô, chưa đủ ảnh: trả ảnh xem trước (ô chưa chụp để xám) để Locket hiện tiến độ.
+    // Bấm Huỷ/X để quay lại camera rồi chụp tiếp (trong 2 phút); đủ ảnh thì trả ảnh hoàn chỉnh.
     var needM = needOf(p.f);
-    try { $notification.post("📸 Đã chụp " + p.u.length + "/" + needM + " ảnh", p.f, "Bỏ qua thông báo lỗi của Locket, chụp tiếp trong 2 phút (còn " + (needM - p.u.length) + " ảnh)"); } catch (e) {}
-    $done({});
+    try { $persistentStore.write("", KEY); } catch (e) {}
+    var pv = COMPOSE + "?k=" + b64url(JSON.stringify({ u: p.u, f: p.f, p: 1 }));
+    try {
+      $notification.post("📸 Đã chụp " + p.u.length + "/" + needM + " ảnh", p.f,
+        "Bấm Huỷ trong Locket rồi chụp tiếp (còn " + (needM - p.u.length) + " ảnh, trong 2 phút). Đừng gửi ảnh còn ô xám.",
+        { "media-url": pv, "auto-dismiss": 30 });
+    } catch (e) {}
+    $done({ body: JSON.stringify(okResponse(b64url(JSON.stringify({ u: p.u, f: p.f, p: 2 })))) });
   } else {
     try { $persistentStore.write("", KEY); } catch (e) {}
     var k = b64url(JSON.stringify({ u: p.u, f: p.f }));
-    var name = "pb_" + String(Math.floor(Date.now() / 1000)) + "_" + hex(16) + ".jpg";
-    var url = "https://api.locketcamera.com/media/" + name + "?k=" + k;
-    var o = { outputUrl: url, output_url: url, url: url };
-    var res = { result: { status: 200, data: o, outputUrl: url, output_url: url, url: url } };
-    try { var need = needOf(p.f); $notification.post("✅ Đã ghép xong", p.f + (need > 1 ? " · " + need + " ảnh" : ""), "Ảnh đang được tải về Locket"); } catch (e) {}
+    var res = okResponse(k);
+    try {
+      var need = needOf(p.f);
+      var fin = COMPOSE + "?k=" + k;
+      $notification.post("✅ Đã ghép xong", p.f + (need > 1 ? " · " + need + " ảnh" : ""), "Ảnh đang được tải về Locket",
+        { "media-url": fin, "auto-dismiss": 30 });
+    } catch (e) {}
     $done({ body: JSON.stringify(res) });
   }
 }

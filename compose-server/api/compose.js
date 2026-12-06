@@ -42,7 +42,9 @@ function decodeKey(k) {
     if (url.protocol !== "https:" || !hostAllowed(url.hostname)) throw new HttpError(400, "bad host");
     return url.href;
   });
-  return { f, urls };
+  // p=1: xem trước nhỏ cho thông báo; p=2: xem trước cỡ đầy đủ cho Locket. Ô chưa chụp để xám.
+  const p = Number(payload.p) || 0;
+  return { f, urls, preview: p };
 }
 
 async function download(url) {
@@ -74,10 +76,13 @@ async function loadFrame(id) {
 module.exports = async function handler(req, res) {
   try {
     const k = new URL(req.url, "http://x").searchParams.get("k");
-    const { f, urls } = decodeKey(k);
+    const { f, urls, preview } = decodeKey(k);
     const [frame, photos] = await Promise.all([loadFrame(f), Promise.all(urls.map(download))]);
     if (photos.some(p => !p)) throw new HttpError(502, "photo download failed");
-    const jpeg = await compose(frame.buf, photos, { cacheKey: frame.url });
+    const jpeg = await compose(frame.buf, photos,
+      preview === 1 ? { cacheKey: frame.url, partial: true, maxWidth: 540, quality: 80 }
+      : preview === 2 ? { cacheKey: frame.url, partial: true }
+      : { cacheKey: frame.url });
     res.statusCode = 200;
     res.setHeader("Content-Type", "image/jpeg");
     res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");

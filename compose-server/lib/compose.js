@@ -62,17 +62,23 @@ async function compose(frameBuf, photoBufs, opts = {}) {
   if (!cells.length) throw Object.assign(new Error("frame has no transparent cell"), { code: "bad frame" });
   if (!photoBufs.length) throw Object.assign(new Error("no photo"), { code: "bad photo" });
 
-  const layers = await Promise.all(cells.map(async (c, i) => ({
-    input: await sharp(photoBufs[i % photoBufs.length]).rotate()
-      .resize(c.w, c.h, { fit: "cover", position: "attention" }).toBuffer(),
-    left: c.x, top: c.y
-  })));
+  // opts.partial: ô chưa có ảnh để màu xám có số thứ tự (dùng cho ảnh xem trước khi đang chụp dở).
+  const layers = await Promise.all(cells.map(async (c, i) => {
+    let input;
+    if (opts.partial && i >= photoBufs.length) {
+      const fs = Math.round(Math.min(c.w, c.h) * 0.35);
+      input = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${c.w}" height="${c.h}"><rect width="100%" height="100%" fill="#D9D9DE"/><text x="50%" y="50%" dy="${fs * 0.35}" font-family="sans-serif" font-weight="700" font-size="${fs}" fill="#9A9AA3" text-anchor="middle">${i + 1}</text></svg>`)).png().toBuffer();
+    } else {
+      input = await sharp(photoBufs[i % photoBufs.length]).rotate()
+        .resize(c.w, c.h, { fit: "cover", position: "attention" }).toBuffer();
+    }
+    return { input, left: c.x, top: c.y };
+  }));
   layers.push({ input: frameBuf, left: 0, top: 0 });
 
-  return sharp({ create: { width, height, channels: 3, background: "#ffffff" } })
-    .composite(layers)
-    .jpeg({ quality: opts.quality || 90, mozjpeg: true })
-    .toBuffer();
+  let img = sharp({ create: { width, height, channels: 3, background: "#ffffff" } }).composite(layers);
+  if (opts.maxWidth && width > opts.maxWidth) img = sharp(await img.png().toBuffer()).resize({ width: opts.maxWidth });
+  return img.jpeg({ quality: opts.quality || 90, mozjpeg: true }).toBuffer();
 }
 
 module.exports = { compose, analyzeFrame, findCells };
