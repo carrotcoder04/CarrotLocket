@@ -46,8 +46,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             tag_gradient: true,
             tag_style: "gold_gradient",
             title: "Thông Báo !",
-            image_url: "https://avatars.githubusercontent.com/u/135999189?s=400&u=a6b25460050dbb9b2515c131c349b1bb03191521&v=4",
-            image_link: "https://avatars.githubusercontent.com/u/135999189?s=400&u=a6b25460050dbb9b2515c131c349b1bb03191521&v=4",
+            image_url: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/banner.png",
+            image_link: "https://raw.githubusercontent.com/carrotcoder04/CarrotLocket/refs/heads/main/img/banner.png",
             feature_set: [{
                 title: "CarrotCoder 💛",
                 body: "Đã kích hoạt thành công Locket Gold VIP 💛"
