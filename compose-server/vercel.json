@@ -1,5 +1,0 @@
-{
-  "functions": {
-    "api/compose.js": { "memory": 1024, "maxDuration": 30 }
-  }
-}
