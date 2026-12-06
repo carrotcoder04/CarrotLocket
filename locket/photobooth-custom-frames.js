@@ -1,5 +1,7 @@
 // Khung photobooth riêng: nhận request (my_*) -> ghi nhớ; khi máy chủ báo lỗi -> đổi thành kết quả thành công.
 var KEY = "pb_own_last";
+// Bật (true) để hiện thông báo Surge khi chụp photobooth (tiến độ x/4 và ảnh xem trước).
+var NOTIFY = false;
 // Máy chủ ghép ảnh (dùng để tạo ảnh xem trước trong thông báo khi đang chụp dở)
 var COMPOSE = "https://carrotlocket-compose-server.vercel.app/api/compose";
 var MULTI = {
@@ -96,7 +98,7 @@ if (typeof $response === "undefined") {
     var needM = needOf(p.f);
     try { $persistentStore.write("", KEY); } catch (e) {}
     var pv = COMPOSE + "?k=" + b64url(JSON.stringify({ u: p.u, f: p.f, p: 1 }));
-    try {
+    if (NOTIFY) try {
       $notification.post("📸 Đã chụp " + p.u.length + "/" + needM + " ảnh", p.f,
         "Bấm Huỷ trong Locket rồi chụp tiếp (còn " + (needM - p.u.length) + " ảnh, trong 2 phút). Đừng gửi ảnh còn ô xám.",
         { "media-url": pv, "auto-dismiss": 30 });
@@ -106,7 +108,7 @@ if (typeof $response === "undefined") {
     try { $persistentStore.write("", KEY); } catch (e) {}
     var k = b64url(JSON.stringify({ u: p.u, f: p.f }));
     var res = okResponse(k);
-    try {
+    if (NOTIFY) try {
       var need = needOf(p.f);
       var fin = COMPOSE + "?k=" + k;
       $notification.post("✅ Đã ghép xong", p.f + (need > 1 ? " · " + need + " ảnh" : ""), "Ảnh đang được tải về Locket",

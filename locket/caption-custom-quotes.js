@@ -1,6 +1,9 @@
 // Thay phản hồi generateCaption (chip trích dẫn, tin nóng...) bằng nội dung của riêng bạn.
 // Script đọc schema trong request rồi tự tạo dữ liệu đúng cấu trúc.
 
+// Bật (true) để hiện thông báo dò lỗi của Surge mỗi lần tạo caption.
+var NOTIFY = false;
+
 // Chip trích dẫn: ["câu", "tác giả"]
 var QUOTES = [
   ["Tôi ổn, chỉ là hơi mệt thôi 🙂", "CarrotCoder"],
@@ -119,7 +122,7 @@ if (typeof $response === "undefined") {
   var md = reqBody.match(/"model":"([^"]*)"/);
   var diag = (schema ? "schema=OK" : "schema=KHONG") + " news=" + (ctx.news ? "Y" : "N") + " model=" + (md ? md[1] : "?") +
     " desc=" + dm.slice(-2).join(" | ").slice(0, 160) + " len=" + reqBody.length;
-  try { $notification.post("Caption own OK", Object.keys(obj).join(","), diag); } catch (e) {}
+  if (NOTIFY) { try { $notification.post("Caption own OK", Object.keys(obj).join(","), diag); } catch (e) {} }
   // thông báo thứ hai: cấu trúc request (chuỗi dài bị cắt) để biết chip này gửi gì
   function summ(v, d) {
     if (typeof v === "string") return v.length > 40 ? v.slice(0, 40) + "…(" + v.length + ")" : v;
@@ -133,6 +136,6 @@ if (typeof $response === "undefined") {
   var sm = "";
   try { sm = JSON.stringify(summ(JSON.parse(reqBody), 0)); }
   catch (e) { sm = "PARSE_ERR " + e + " HEAD=" + reqBody.slice(0, 200) + " TAIL=" + reqBody.slice(-300); }
-  try { $notification.post("Caption REQ", "len=" + reqBody.length, sm.slice(0, 1500)); } catch (e) {}
+  if (NOTIFY) { try { $notification.post("Caption REQ", "len=" + reqBody.length, sm.slice(0, 1500)); } catch (e) {} }
   $done({ body: JSON.stringify(res) });
 }
